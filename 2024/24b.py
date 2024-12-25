@@ -5,6 +5,7 @@ from aocd import get_data
 from collections import *
 import math
 import re, parse,functools, heapq,itertools
+import sys
 
 from z3 import *
 
@@ -19,7 +20,10 @@ from z3 import *
 def extract(s):
     return [int(x) for x in re.findall(r'(-?\d+).?', s)]
 
-d = get_data(year = 2024, day = 24)
+if len(sys.argv) > 1:
+    d = open(sys.argv[1]).read()
+else:
+    d = get_data(year = 2024, day = 24)
 
 BITS = 45
 
@@ -107,7 +111,7 @@ for b in range(1,BITS):
             found_result_sum = True
             if n != f"z{b:02d}":
                 print(f"output node {n} was not z{b:02d}")
-                involved.add(n)
+                involved.add(n.split('=')[0])
                 involved.add(f"z{b:02d}")
         elif op == "OR" and a_and_b[b] in ins:
             found_c1_out = True
@@ -134,12 +138,12 @@ for b in range(1,BITS):
                 c1_intermediate[b] = n
     if not found_c1_out:
         print(f"c1_out was missing for bit {b}, a_and_b[b] = {a_and_b[b]}")
-        involved.add(a_and_b[b])
+        involved.add(a_and_b[b].split('=')[0])
         c1_out[b] = None
     if not found_c_intermediate:
         print(f"c_intermediate was missing for bit {b}, a_xor_b[b] = {a_xor_b[b]}")
-        involved.add(a_xor_b[b])
+        involved.add(a_xor_b[b].split('=')[0])
 
 ilist = list(involved)
 ilist.sort()
-print(",".join(i.split('=')[0] for i in ilist))
+print(",".join(ilist))

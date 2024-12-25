@@ -91,6 +91,8 @@ This document may contain spoilers.
     *: Ripple carry nightmare, moonshine distillery, back road to villainy,
        military start, I depart with artillery.
 
+25: Parse some weird input and match up locks and keys... sort of.
+
 ===== 2023 =====
 
 ===== 2022 =====
