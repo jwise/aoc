@@ -1,13 +1,5 @@
 #!/usr/bin/env pypy3
 
-# so this actually DID complete:
-#
-# ***  596
-# real	203m12.484s
-#
-# but obviously this is goofy and when I have a minute I will do it the
-# right way, since I do not care to wait another 3 hours for part 2.
-
 from aocd import get_data
 
 from collections import *

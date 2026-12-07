@@ -49,17 +49,17 @@ for bc in [bc]:
                 break
             s += wantc or "?"
         if ok:
-            print("")
-            print(bc)
+            #print("")
+            #print(bc)
             match = (s*10)[:len(bc)]
-            print(match)
-            for aa,bb in zip(bc,match):
-                if aa == "?":
-                    continue
-                if aa != bb:
-                    ASS()
-                print(aa,bb)
-            print(s, ltst)
+            #print(match)
+            #for aa,bb in zip(bc,match):
+            #    if aa == "?":
+            #        continue
+            #    if aa != bb:
+            #        ASS()
+            #    print(aa,bb)
+            #print(s, ltst)
             insns += ltst
             break
 
